@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ddemo: from commit to live</title>
+  <meta name="description" content="A small static site, tested by GitHub Actions and hosted on Vercel.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="name" href="#top">ddemo</a>
+    <a href="https://github.com/CapricornDK/ddemo">Source on GitHub</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Push a commit.<br>This page changes.</h1>
+      <p>A small static site, tested by GitHub Actions and hosted on Vercel.</p>
+      <p class="build" id="build" role="status">Checking which version you are seeing…</p>
+    </section>
+
+    <section aria-labelledby="route">
+      <h2 id="route">How a change gets here</h2>
+      <ol class="route">
+        <li>
+          <h3>Push</h3>
+          <p>A commit lands on the <code>main</code> branch.</p>
+        </li>
+        <li>
+          <h3>Test</h3>
+          <p>GitHub Actions checks the page and every local link in it.</p>
+        </li>
+        <li>
+          <h3>Deploy</h3>
+          <p>If the tests pass, the same commit goes live on Vercel.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>Plain HTML, CSS and JavaScript. No framework.</footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

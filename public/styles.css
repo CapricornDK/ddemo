@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f3f6f4;
+  --ink: #14251f;
+  --soft: #4c6058;
+  --line: #bccac3;
+  --accent: #0b7a53;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10201a;
+    --ink: #e8f0ec;
+    --soft: #a3b7ae;
+    --line: #35493f;
+    --accent: #5fd3a3;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 68rem;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.6 "Segoe UI", system-ui, sans-serif;
+}
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding: 1.5rem 0;
+}
+.name { font-weight: 700; text-decoration: none; }
+.hero { padding: clamp(3rem, 10vw, 7rem) 0; }
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.25rem, 8vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+}
+.hero p { max-width: 36rem; margin: 0; color: var(--soft); font-size: 1.2rem; }
+.hero .build { margin-top: 2rem; color: var(--accent); font-size: 1rem; font-weight: 600; }
+h2 { margin: 0 0 2rem; font-size: 1.5rem; }
+.route { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
+.route li { position: relative; padding: 1.75rem 2rem 0 0; border-top: 2px solid var(--line); }
+.route li::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+h3 { margin: 0 0 .25rem; font-size: 1.15rem; }
+.route p { margin: 0; color: var(--soft); }
+footer { margin-top: clamp(4rem, 10vw, 7rem); padding: 1.5rem 0 2.5rem; color: var(--soft); font-size: .95rem; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: 1fr; }
+  .route li { padding: 0 0 2rem 2rem; border-top: 0; border-left: 2px solid var(--line); }
+  .route li:last-child { border-color: transparent; padding-bottom: 0; }
+  .route li::before { top: 7px; left: -8px; }
+}

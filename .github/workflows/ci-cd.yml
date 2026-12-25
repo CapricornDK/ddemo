@@ -44,9 +44,16 @@ jobs:
           node-version: 24
       - name: Record the deployed version
         run: printf '{"commit":"%s","deployedAt":"%s"}\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > public/version.json
-      - name: Build and deploy to Vercel
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+      - name: Fetch Vercel project settings
+        shell: bash
         run: |
-          npm install --global vercel@latest
-          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
-          vercel build --prod --token="$VERCEL_TOKEN"
-          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+          if ! vercel pull --yes --environment=production --token="$VERCEL_TOKEN" 2>&1 | tee pull.log; then
+            echo "::error::vercel pull failed: $(grep -i -m1 'error' pull.log)"
+            exit 1
+          fi
+      - name: Build
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+      - name: Deploy to production
+        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
